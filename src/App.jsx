@@ -1,34 +1,55 @@
 import { Routes, Route } from 'react-router-dom'
-import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
-import Home from './pages/Home/Home'
+import Header from './components/Header/Header'
+import ProtectedRoute from './components/ProtectedRoute'
 import About from './pages/About/About'
-import Contacts from './pages/Contacts/Contacts'
-import Team from './pages/Team/Team'
-import Login from './pages/Login/Login'
-import ProductDetail from './pages/ProductDetail/ProductDetail'
+import AdminLogin from './pages/AdminLogin/AdminLogin'
+import AdminPanel from './pages/AdminPanel/AdminPanel'
 import Cart from './pages/Cart/Cart'
+import Contacts from './pages/Contacts/Contacts'
+import Home from './pages/Home/Home'
+import ProductDetail from './pages/ProductDetail/ProductDetail'
+import Team from './pages/Team/Team'
+import { AuthProvider } from './context/AuthContext'
+import { LanguageProvider } from './context/LanguageContext'
+import { FavoritesProvider } from './context/FavoritesContext'
+import Favorites from './pages/Favorites/Favorites'
 import './App.css'
 
 function App() {
   return (
-    <div className="app">
-      <Header />
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contacts" element={<Contacts />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/cart" element={<Cart />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <AuthProvider>
+        <FavoritesProvider>
+          <div className="app">
+            <Header />
+            <main className="main-content">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contacts" element={<Contacts />} />
+                <Route path="/team" element={<Team />} />
+                <Route path="/product/:id" element={<ProductDetail />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/favorites" element={<Favorites />} />
+
+                <Route path="/admin-login" element={<AdminLogin />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute>
+                      <AdminPanel />
+                    </ProtectedRoute>
+                  }
+                />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </FavoritesProvider>
+      </AuthProvider>
+    </LanguageProvider>
   )
 }
 
 export default App
-

@@ -49,17 +49,25 @@ const Contacts = () => {
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.5!2d74.6!3d42.87!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDUyJzEyLjAiTiA3NMKwMzYnMDAuMCJF!5e0!3m2!1sru!2skg!4v1234567890123!5m2!1sru!2skg"
                 width="100%"
-                height="450"
+                height="600"
                 style={{ border: 0, borderRadius: '12px' }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Карта расположения магазина"
+                title="Карта расположения магазинов"
               ></iframe>
             </div>
-            <p className="map-address">
-              <strong>Адрес:</strong> г. Бишкек, ул. Турусбекова 109/1
-            </p>
+            <div className="map-addresses">
+              <div className="map-address-item">
+                <strong>📍 Точка 1:</strong> г. Бишкек, ул. Турусбекова 109/1
+              </div>
+              <div className="map-address-item">
+                <strong>📍 Точка 2:</strong> Asia Mall (3-этаже)
+              </div>
+              <div className="map-address-item">
+                <strong>📍 Точка 3:</strong> Иса Ахунбаева / Байтик Баатыра
+              </div>
+            </div>
           </div>
         </div>
       </div>

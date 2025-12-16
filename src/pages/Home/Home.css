@@ -85,6 +85,27 @@
   background: #fff;
 }
 
+.search-container {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #d4a574;
+  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -131,9 +152,6 @@
   box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
 }
 
-.category-icon {
-  font-size: 1.5rem;
-}
 
 .products-section {
   padding: 3rem 0;

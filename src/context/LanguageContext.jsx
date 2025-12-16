@@ -1,0 +1,192 @@
+import { createContext, useContext, useState, useEffect } from "react";
+
+const LanguageContext = createContext();
+
+const translations = {
+  ru: {
+    welcome: "Добро пожаловать в SweetNest",
+    subtitle: "Лучшие сладости и напитки для вас",
+    categories: "Категории",
+    allProducts: "Все товары",
+    cakes: "Торты и чизкейки",
+    drinks: "Напитки",
+    coffee: "Кофе и чай",
+    pizza: "Пицца",
+    details: "Подробнее",
+    addToCart: "Добавить в корзину",
+    cart: "Корзина",
+    price: "Цена",
+    description: "Описание",
+    weight: "Вес",
+    calories: "Калории",
+    back: "Назад",
+    home: "Главная",
+    about: "О нас",
+    contacts: "Контакты",
+    team: "Наша команда",
+    loading: "Загрузка...",
+    notFound: "Товары не найдены",
+    order: "Оформить заказ",
+    name: "Имя",
+    phone: "Телефон",
+    address: "Адрес доставки",
+    confirmOrder: "Подтвердить заказ",
+    total: "Итого к оплате",
+    emptyCart: "Ваша корзина пуста",
+    returnToShop: "Вернуться к покупкам",
+    clearCart: "Очистить корзину",
+    remove: "Удалить",
+    search: "Поиск товаров...",
+    favorites: "Избранное",
+    adminPanel: "Админ-панель",
+    logout: "Выйти",
+    addProduct: "Добавить товар",
+    productName: "Название товара",
+    productPrice: "Цена (сом)",
+    productDescription: "Описание",
+    productImage: "URL изображения",
+    productCategory: "Категория",
+    edit: "Редактировать",
+    save: "Сохранить",
+    cancel: "Отмена",
+    delete: "Удалить",
+    products: "Товары",
+    day: "День",
+    night: "Ночь",
+    language: "Язык",
+    emptyFavorites: "У вас пока нет избранных товаров",
+    favoritesCount: "Избранных товаров"
+  },
+  en: {
+    welcome: "Welcome to SweetNest",
+    subtitle: "Best sweets and drinks for you",
+    categories: "Categories",
+    allProducts: "All Products",
+    cakes: "Cakes and Cheesecakes",
+    drinks: "Drinks",
+    coffee: "Coffee and Tea",
+    pizza: "Pizza",
+    details: "Details",
+    addToCart: "Add to Cart",
+    cart: "Cart",
+    price: "Price",
+    description: "Description",
+    weight: "Weight",
+    calories: "Calories",
+    back: "Back",
+    home: "Home",
+    about: "About",
+    contacts: "Contacts",
+    team: "Our Team",
+    loading: "Loading...",
+    notFound: "Products not found",
+    order: "Place Order",
+    name: "Name",
+    phone: "Phone",
+    address: "Delivery Address",
+    confirmOrder: "Confirm Order",
+    total: "Total to Pay",
+    emptyCart: "Your cart is empty",
+    returnToShop: "Return to Shopping",
+    clearCart: "Clear Cart",
+    remove: "Remove",
+    search: "Search products...",
+    favorites: "Favorites",
+    adminPanel: "Admin Panel",
+    logout: "Logout",
+    addProduct: "Add Product",
+    productName: "Product Name",
+    productPrice: "Price (som)",
+    productDescription: "Description",
+    productImage: "Image URL",
+    productCategory: "Category",
+    edit: "Edit",
+    save: "Save",
+    cancel: "Cancel",
+    delete: "Delete",
+    products: "Products",
+    day: "Day",
+    night: "Night",
+    language: "Language",
+    emptyFavorites: "You don't have any favorite products yet",
+    favoritesCount: "Favorite products"
+  },
+  kg: {
+    welcome: "SweetNest'ке кош келиңиз",
+    subtitle: "Сиз үчүн эң мыкты таттуулар жана суусундуктар",
+    categories: "Категориялар",
+    allProducts: "Бардык товарлар",
+    cakes: "Торттор жана чизкейктер",
+    drinks: "Суусундуктар",
+    coffee: "Кофе жана чай",
+    pizza: "Пицца",
+    details: "Кененирээк",
+    addToCart: "Себетке кошуу",
+    cart: "Себет",
+    price: "Баасы",
+    description: "Сыпаттама",
+    weight: "Салмагы",
+    calories: "Калория",
+    back: "Артка",
+    home: "Башкы",
+    about: "Биз жөнүндө",
+    contacts: "Байланыштар",
+    team: "Биздин команда",
+    loading: "Жүктөлүүдө...",
+    notFound: "Товарлар табылган жок",
+    order: "Заказ берүү",
+    name: "Аты",
+    phone: "Телефон",
+    address: "Жеткирүү дареги",
+    confirmOrder: "Заказды ыраста",
+    total: "Жалпы сумма",
+    emptyCart: "Сиздин себет бош",
+    returnToShop: "Соодага кайтуу",
+    clearCart: "Себетти тазалоо",
+    remove: "Өчүрүү",
+    search: "Товарларды издөө...",
+    favorites: "Тандалгандар",
+    adminPanel: "Админ панели",
+    logout: "Чыгуу",
+    addProduct: "Товар кошуу",
+    productName: "Товардын аты",
+    productPrice: "Баасы (сом)",
+    productDescription: "Сыпаттама",
+    productImage: "Сүрөт URL",
+    productCategory: "Категория",
+    edit: "Түзөтүү",
+    save: "Сактоо",
+    cancel: "Жокко чыгаруу",
+    delete: "Өчүрүү",
+    products: "Товарлар",
+    day: "Күн",
+    night: "Түн",
+    language: "Тил",
+    emptyFavorites: "Сизде азыр тандалган товарлар жок",
+    favoritesCount: "Тандалган товарлар"
+  }
+};
+
+export function LanguageProvider({ children }) {
+  const [language, setLanguage] = useState(() => {
+    const saved = localStorage.getItem("language");
+    return saved || "ru";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("language", language);
+  }, [language]);
+
+  const t = (key) => {
+    return translations[language]?.[key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export const useLanguage = () => useContext(LanguageContext);
+
