@@ -64,3 +64,5 @@ npm install express cors dotenv axios
 Backend уже настроен с CORS, но если возникают проблемы, проверьте что сервер запущен на порту 3001
 
 
+
+

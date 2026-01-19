@@ -1,8 +1,12 @@
-import './Team.css'
-import meImg from '../../images/me.jpg'
-import confectionersImg from '../../images/confectioners.png'
 import baristaImg from '../../images/barista.png'
+import confectionersImg from '../../images/confectioners.png'
 import deliveryImg from '../../images/delivery.png'
+import meImg from '../../images/me.jpg'
+import inovation from '../../images/inovation.png'
+import kachestvo from '../../images/kachestvo.png'
+import teamwork from '../../images/teamwork.png'
+import zabota from '../../images/zabota.png'
+import './Team.css'
 
 const Team = () => {
 	const teamMembers = [
@@ -60,9 +64,7 @@ const Team = () => {
 							<div className='team-member-info'>
 								<h3 className='team-member-name'>{member.name}</h3>
 								<p className='team-member-role'>{member.role}</p>
-								<p className='team-member-description'>
-									{member.description}
-								</p>
+								<p className='team-member-description'>{member.description}</p>
 							</div>
 						</div>
 					))}
@@ -73,25 +75,33 @@ const Team = () => {
 
 					<div className='values-grid'>
 						<div className='value-item'>
-							<div className='value-icon'>🤝</div>
+							<div className='value-icon'>
+								<img src={teamwork} alt='' />
+							</div>
 							<h3>Работа в команде</h3>
 							<p>Мы верим в силу совместной работы и поддержки</p>
 						</div>
 
 						<div className='value-item'>
-							<div className='value-icon'>🎯</div>
+							<div className='value-icon'>
+								<img src={kachestvo} alt='' />
+							</div>
 							<h3>Фокус на качестве</h3>
 							<p>Качество — наш главный приоритет</p>
 						</div>
 
 						<div className='value-item'>
-							<div className='value-icon'>💡</div>
+							<div className='value-icon'>
+								<img src={inovation} alt='' />
+							</div>
 							<h3>Инновации</h3>
 							<p>Мы постоянно улучшаем наш сервис</p>
 						</div>
 
 						<div className='value-item'>
-							<div className='value-icon'>❤️</div>
+							<div className='value-icon'>
+								<img src={zabota} alt='' />
+							</div>
 							<h3>Забота о клиентах</h3>
 							<p>Ваше удовлетворение — наша цель</p>
 						</div>

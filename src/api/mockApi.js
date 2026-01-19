@@ -7,7 +7,7 @@ export const fetchProducts = async () => {
       throw new Error('Failed to fetch products');
     }
     const data = await response.json();
-    // Transform API data to match our app structure
+
     return data.map(product => ({
       id: product.id,
       name: product.title,
@@ -24,5 +24,7 @@ export const fetchProducts = async () => {
     return [];
   }
 };
+
+
 
 

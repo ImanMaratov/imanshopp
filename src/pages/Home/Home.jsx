@@ -3,7 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { fetchProducts } from '../../api/mockApi'
 import { useLanguage } from '../../context/LanguageContext'
 import ProductCard from '../../components/ProductCard/ProductCard'
+import Team from '../../pages/Team/Team'
+import About from '../../pages/About/About'
+import Contaacts from '../../pages/Contacts/Contacts'
 import './Home.css'
+
+const HOME_LIMIT = 20
 
 const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -17,12 +22,10 @@ const Home = () => {
     const loadProducts = async () => {
       setLoading(true)
       const apiData = await fetchProducts()
-      
-      // Load edited products from localStorage
+
       const savedEdits = localStorage.getItem('adminProductEdits')
       const edits = savedEdits ? JSON.parse(savedEdits) : {}
-      
-      // Merge API data with edits (exclude deleted)
+
       const mergedProducts = apiData
         .filter(product => !edits[product.id]?.deleted)
         .map(product => {
@@ -31,18 +34,17 @@ const Home = () => {
           }
           return product
         })
-      
-      // Add new products from localStorage
+
       const newProducts = localStorage.getItem('adminNewProducts')
       const added = newProducts ? JSON.parse(newProducts) : []
-      
+
       setProducts([...added, ...mergedProducts])
       setLoading(false)
     }
+
     loadProducts()
   }, [])
 
-  // Get unique categories from products
   const categories = [
     { id: 'all', name: t('allProducts') },
     { id: 'Кондитерское', name: t('cakes') },
@@ -51,16 +53,21 @@ const Home = () => {
     { id: 'Пицца от Eazzy Pizza & Gelato', name: t('pizza') },
   ]
 
-  let filteredProducts = selectedCategory === 'all' 
-    ? products 
-    : products.filter(product => product.category === selectedCategory)
+  let filteredProducts =
+    selectedCategory === 'all'
+      ? products
+      : products.filter(product => product.category === selectedCategory)
 
-  // Apply search filter
   if (searchQuery) {
     filteredProducts = filteredProducts.filter(product =>
       product.name.toLowerCase().includes(searchQuery.toLowerCase())
     )
   }
+
+  const displayedProducts =
+    selectedCategory === 'all'
+      ? filteredProducts.slice(0, HOME_LIMIT)
+      : filteredProducts
 
   const handleViewDetails = (productId) => {
     navigate(`/product/${productId}`)
@@ -86,7 +93,9 @@ const Home = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
+
           <h2 className="section-title">{t('categories')}</h2>
+
           <div className="categories">
             {categories.map(category => (
               <button
@@ -104,36 +113,53 @@ const Home = () => {
       <section className="products-section">
         <div className="container">
           <h2 className="section-title">
-            {selectedCategory === 'all' 
+            {selectedCategory === 'all'
               ? t('allProducts')
               : categories.find(c => c.id === selectedCategory)?.name}
           </h2>
+
           {loading ? (
             <div style={{ textAlign: 'center', padding: '3rem' }}>
               <p>{t('loading')}</p>
             </div>
           ) : (
-            <div className="products-grid">
-              {filteredProducts.length > 0 ? (
-                filteredProducts.map(product => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onViewDetails={handleViewDetails}
-                  />
-                ))
-              ) : (
-                <p style={{ textAlign: 'center', gridColumn: '1 / -1', padding: '2rem' }}>
-                  {t('notFound')}
-                </p>
+            <>
+              <div className="products-grid">
+                {displayedProducts.length > 0 ? (
+                  displayedProducts.map(product => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onViewDetails={handleViewDetails}
+                    />
+                  ))
+                ) : (
+                  <p style={{ textAlign: 'center', gridColumn: '1 / -1', padding: '2rem' }}>
+                    {t('notFound')}
+                  </p>
+                )}
+              </div>
+
+              {selectedCategory === 'all' && filteredProducts.length > HOME_LIMIT && (
+                <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                  <button
+                    className="view-all-btn"
+                    onClick={() => navigate('/products')}
+                  >
+                    {t('allProducts')}
+                  </button>
+                </div>
               )}
-            </div>
+            </>
           )}
         </div>
       </section>
+
+      <Team />
+      <About />
+      <Contaacts />
     </div>
   )
 }
 
 export default Home
-

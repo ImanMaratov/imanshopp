@@ -9,12 +9,16 @@
   padding: 0 2rem;
 }
 
+/* ===== Заголовки ===== */
+
 .page-title {
   font-size: 3rem;
   text-align: center;
   color: #333;
   margin-bottom: 2rem;
 }
+
+/* ===== Intro ===== */
 
 .team-intro {
   background: white;
@@ -32,6 +36,8 @@
   max-width: 800px;
   margin: 0 auto;
 }
+
+/* ===== Команда ===== */
 
 .team-grid {
   display: grid;
@@ -91,6 +97,8 @@
   margin: 0;
 }
 
+/* ===== Принципы ===== */
+
 .team-values {
   background: white;
   padding: 3rem 2rem;
@@ -116,9 +124,24 @@
   padding: 1.5rem;
 }
 
+/* 🔥 ЦЕНТРИРОВАНИЕ ИКОНОК */
+
 .value-icon {
-  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1rem;
+}
+
+.value-icon img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.value-item:hover .value-icon img {
+  transform: scale(1.1);
 }
 
 .value-item h3 {
@@ -133,6 +156,8 @@
   line-height: 1.6;
   margin: 0;
 }
+
+/* ===== Адаптив ===== */
 
 @media (max-width: 768px) {
   .team .container {
@@ -163,4 +188,3 @@
     grid-template-columns: 1fr;
   }
 }
-

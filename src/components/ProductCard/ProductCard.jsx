@@ -13,9 +13,9 @@ const ProductCard = ({ product, onViewDetails }) => {
           src={product.image} 
           alt={product.name}
           className="product-image"
-          onError={(e) => {
-            e.target.src = 'https://via.placeholder.com/300x300?text=No+Image'
-          }}
+          // onError={(e) => {
+          //   e.target.src = 'https://via.placeholder.com/300x300?text=No+Image'
+          // }}
         />
         <button
           className={`favorite-btn ${isFavorite(product.id) ? 'active' : ''}`}

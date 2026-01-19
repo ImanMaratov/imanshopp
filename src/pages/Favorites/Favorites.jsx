@@ -20,7 +20,7 @@ const Favorites = () => {
         
         {favorites.length === 0 ? (
           <div className="favorites-empty">
-            <div className="empty-icon">❤️</div>
+            <div className="empty-icon"></div>
             <p>{t('emptyFavorites') || 'У вас пока нет избранных товаров'}</p>
             <button 
               className="btn btn-primary"
@@ -51,5 +51,7 @@ const Favorites = () => {
 }
 
 export default Favorites
+
+
 
 

@@ -8,16 +8,15 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// POST endpoint для заказов
+
 app.post('/api/order', async (req, res) => {
   try {
     const { name, email, phone, product } = req.body;
 
-    // Валидация
+    
     if (!name || !phone || !product) {
       return res.status(400).json({ 
         success: false, 
@@ -25,7 +24,7 @@ app.post('/api/order', async (req, res) => {
       });
     }
 
-    // Получаем переменные окружения
+  
     const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
     const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
@@ -36,7 +35,7 @@ app.post('/api/order', async (req, res) => {
       });
     }
 
-    // Формируем сообщение
+
     const message = `Новый заказ 🛒
 
 👤Клиент: ${name}
